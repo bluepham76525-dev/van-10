@@ -127,6 +127,88 @@ export async function synthesizeWithVieNeu(params: {
   }
 }
 
+function isGeminiKeyConfigured(): boolean {
+  const apiKey = process.env.GEMINI_API_KEY?.trim();
+  return Boolean(apiKey && apiKey !== 'MY_GEMINI_API_KEY');
+}
+
+function splitVietnameseForChunkedTts(text: string, maxLen = 175): string[] {
+  const cleaned = text.replace(/\s+/g, ' ').trim();
+  if (!cleaned) return [];
+  const rawParts = cleaned.split(/(?<=[.!?…;:\n])\s+/);
+  const chunks: string[] = [];
+
+  for (const part of rawParts) {
+    if (part.length <= maxLen) {
+      if (part.trim()) chunks.push(part.trim());
+      continue;
+    }
+    const words = part.split(' ');
+    let current = '';
+    for (const w of words) {
+      const candidate = current ? `${current} ${w}` : w;
+      if (candidate.length <= maxLen) {
+        current = candidate;
+      } else {
+        if (current) chunks.push(current);
+        current = w.slice(0, maxLen);
+      }
+    }
+    if (current) chunks.push(current);
+  }
+  return chunks.slice(0, 6);
+}
+
+/**
+ * Zero-API-key Vietnamese MP3 TTS fallback so external deployments (e.g. Render)
+ * immediately speak natural Vietnamese even before GEMINI_API_KEY or VIENEU_API_KEY is configured.
+ */
+async function synthesizeWithFreeVietnameseTts(
+  text: string
+): Promise<{ audioBase64: string; mimeType: string; voiceUsed: string }> {
+  const normalized = normalizeVietnameseForTts(text);
+  const chunks = splitVietnameseForChunkedTts(normalized, 175);
+  if (chunks.length === 0) {
+    throw new Error('Nội dung đọc trống.');
+  }
+
+  const buffers: Buffer[] = [];
+  for (const chunk of chunks) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 10_000);
+    try {
+      const url = `https://translate.google.com/translate_tts?ie=UTF-8&tl=vi&client=tw-ob&q=${encodeURIComponent(chunk)}`;
+      const resp = await fetch(url, {
+        headers: {
+          'User-Agent':
+            'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
+          Referer: 'https://translate.google.com/',
+        },
+        signal: controller.signal,
+      });
+      if (!resp.ok) {
+        throw new Error(`Free Vietnamese TTS HTTP ${resp.status}`);
+      }
+      const arr = await resp.arrayBuffer();
+      if (arr.byteLength > 64) {
+        buffers.push(Buffer.from(arr));
+      }
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  if (buffers.length === 0) {
+    throw new Error('Không tạo được dữ liệu âm thanh tiếng Việt.');
+  }
+
+  return {
+    audioBase64: Buffer.concat(buffers).toString('base64'),
+    mimeType: 'audio/mpeg',
+    voiceUsed: 'Tiếng Việt trực tuyến (vi-VN)',
+  };
+}
+
 export async function synthesizeUnifiedVietnameseSpeech(params: {
   text: string;
   engine?: 'auto' | 'vieneu' | 'gemini';
@@ -138,7 +220,7 @@ export async function synthesizeUnifiedVietnameseSpeech(params: {
 }): Promise<{
   audioBase64: string;
   mimeType: string;
-  engineUsed: 'vieneu' | 'gemini';
+  engineUsed: 'vieneu' | 'gemini' | 'google_vi';
   voiceUsed: string;
 }> {
   const mode = params.engine || 'auto';
@@ -157,20 +239,36 @@ export async function synthesizeUnifiedVietnameseSpeech(params: {
       if (mode === 'vieneu') {
         throw err;
       }
-      // In 'auto' mode, gracefully cascade to Gemini Vietnamese TTS
+      // In 'auto' mode, gracefully cascade to Gemini / zero-key Vietnamese TTS
     }
   }
 
-  // 2. Gemini Vietnamese AI TTS fallback/primary when VieNeu API key is not configured
-  const audioBase64 = await synthesizeVietnameseTts(
-    params.text,
-    params.voiceStyle || 'Clear, expressive Vietnamese literary narrator',
-    params.voiceName || 'Kore'
-  );
+  // 2. Try Gemini Vietnamese AI TTS when GEMINI_API_KEY is configured
+  if (isGeminiKeyConfigured()) {
+    try {
+      const audioBase64 = await synthesizeVietnameseTts(
+        params.text,
+        params.voiceStyle || 'Clear, expressive Vietnamese literary narrator',
+        params.voiceName || 'Kore'
+      );
+      return {
+        audioBase64,
+        mimeType: 'audio/wav',
+        engineUsed: 'gemini',
+        voiceUsed: params.voiceName || 'Kore',
+      };
+    } catch (err) {
+      if (mode === 'gemini') {
+        throw err;
+      }
+      // In 'auto' mode, cascade to zero-key Vietnamese MP3 TTS
+    }
+  }
+
+  // 3. Guaranteed zero-key Vietnamese MP3 TTS fallback (works out-of-the-box on Render)
+  const fallback = await synthesizeWithFreeVietnameseTts(params.text);
   return {
-    audioBase64,
-    mimeType: 'audio/wav',
-    engineUsed: 'gemini',
-    voiceUsed: params.voiceName || 'Kore',
+    ...fallback,
+    engineUsed: 'google_vi',
   };
 }

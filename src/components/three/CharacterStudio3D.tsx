@@ -412,6 +412,8 @@ export const CharacterStudio3D: React.FC<CharacterStudio3DProps> = ({
         setLastVoiceEngine(
           res.engineUsed === 'vieneu'
             ? `VieNeu-TTS (${res.voiceUsed || 'vi-VN'})`
+            : res.engineUsed === 'google_vi'
+            ? 'Tiếng Việt trực tuyến (vi-VN)'
             : `AI Tiếng Việt (${res.voiceUsed || character.geminiVoiceName})`
         );
         const audio = new Audio(`data:${res.mimeType};base64,${res.audioBase64}`);
@@ -442,6 +444,12 @@ export const CharacterStudio3D: React.FC<CharacterStudio3DProps> = ({
     window.speechSynthesis.cancel();
     const utter = new SpeechSynthesisUtterance(text);
     utter.lang = 'vi-VN';
+    const viVoice = window.speechSynthesis
+      .getVoices()
+      .find((v) => v.lang.toLowerCase().startsWith('vi'));
+    if (viVoice) {
+      utter.voice = viVoice;
+    }
     utter.rate = character.speechRate;
     utter.pitch = character.speechPitch;
     utter.onboundary = () => {

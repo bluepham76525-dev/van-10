@@ -51,6 +51,12 @@ export const HomeLibrary3D: React.FC<HomeLibrary3DProps> = ({ onEnterUnitPortal,
     window.speechSynthesis.cancel();
     const utter = new SpeechSynthesisUtterance(GUIDE_GREETING);
     utter.lang = 'vi-VN';
+    const viVoice = window.speechSynthesis
+      .getVoices()
+      .find((v) => v.lang.toLowerCase().startsWith('vi'));
+    if (viVoice) {
+      utter.voice = viVoice;
+    }
     utter.rate = 0.96;
     utter.pitch = 1.04;
     utter.onstart = () => {
