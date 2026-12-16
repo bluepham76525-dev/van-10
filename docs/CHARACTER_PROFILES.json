@@ -1,0 +1,31 @@
+{
+  "mandatoryLabel": "Nhân vật mô phỏng bằng AI phục vụ học tập",
+  "animationStates": ["Idle", "Walk", "Talk", "Listen", "Think", "Nod", "Greeting", "Gesture", "Happy", "Sad", "Special"],
+  "mainCharactersCount": 12,
+  "guidedQuestionsPerCharacter": 15,
+  "totalGuidedQuestions": 180,
+  "mainCharacters": [
+    { "order": 1, "id": "than-tru-troi", "name": "Thần Trụ Trời", "unitId": 1, "work": "Truyện về các vị thần sáng tạo thế giới", "sgkPages": "tr. 11–12", "voice": "Fenrir (Nam trầm hùng mạnh)", "glbExport": "than-tru-troi_vanhocsong10.glb" },
+    { "order": 2, "id": "ngo-tu-van", "name": "Ngô Tử Văn", "unitId": 1, "work": "Tản Viên từ Phán sự lục", "sgkPages": "tr. 15–21", "voice": "Charon (Nam cương trực, rõ ràng)", "glbExport": "ngo-tu-van_vanhocsong10.glb" },
+    { "order": 3, "id": "diem-vuong", "name": "Diêm Vương", "unitId": 1, "work": "Tản Viên từ Phán sự lục", "sgkPages": "tr. 17–19", "voice": "Fenrir (Nam uy nghiêm, chậm rãi)", "glbExport": "diem-vuong_vanhocsong10.glb" },
+    { "order": 4, "id": "huan-cao", "name": "Huấn Cao", "unitId": 1, "work": "Chữ người tử tù", "sgkPages": "tr. 22–28", "voice": "Charon (Nam điềm đạm, khí phách)", "glbExport": "huan-cao_vanhocsong10.glb" },
+    { "order": 5, "id": "vien-quan-nguc", "name": "Viên quản ngục", "unitId": 1, "work": "Chữ người tử tù", "sgkPages": "tr. 22–28", "voice": "Puck (Nam trầm lắng, khiêm cung)", "glbExport": "vien-quan-nguc_vanhocsong10.glb" },
+    { "order": 6, "id": "thay-tho-lai", "name": "Thầy thơ lại", "unitId": 1, "work": "Chữ người tử tù", "sgkPages": "tr. 24–26", "voice": "Puck (Nam nhỏ nhẹ, chân thành)", "glbExport": "thay-tho-lai_vanhocsong10.glb" },
+    { "order": 7, "id": "hec-to", "name": "Héc-to", "unitId": 4, "work": "Héc-to từ biệt Ăng-đrô-mác", "sgkPages": "tr. 99–104", "voice": "Fenrir (Nam hào hùng, ấm áp)", "glbExport": "hec-to_vanhocsong10.glb" },
+    { "order": 8, "id": "ang-dro-mac", "name": "Ăng-đrô-mác", "unitId": 4, "work": "Héc-to từ biệt Ăng-đrô-mác", "sgkPages": "tr. 99–104", "voice": "Kore (Nữ dịu dàng, da diết)", "glbExport": "ang-dro-mac_vanhocsong10.glb" },
+    { "order": 9, "id": "dam-san", "name": "Đăm Săn", "unitId": 4, "work": "Đăm Săn đi bắt Nữ Thần Mặt Trời", "sgkPages": "tr. 105–110", "voice": "Fenrir (Nam hào sảng Tây Nguyên)", "glbExport": "dam-san_vanhocsong10.glb" },
+    { "order": 10, "id": "nu-than-mat-troi", "name": "Nữ Thần Mặt Trời", "unitId": 4, "work": "Đăm Săn đi bắt Nữ Thần Mặt Trời", "sgkPages": "tr. 107–109", "voice": "Zephyr (Nữ trong trẻo, cao quý)", "glbExport": "nu-than-mat-troi_vanhocsong10.glb" },
+    { "order": 11, "id": "xuy-van", "name": "Xuý Vân", "unitId": 5, "work": "Xuý Vân giả dại", "sgkPages": "tr. 127–132", "voice": "Kore (Nữ biểu cảm, sâu lắng)", "glbExport": "xuy-van_vanhocsong10.glb" },
+    { "order": 12, "id": "tri-huyen", "name": "Tri huyện", "unitId": 5, "work": "Huyện đường", "sgkPages": "tr. 133–138", "voice": "Puck (Nam châm biếm, hoạt ngôn)", "glbExport": "tri-huyen_vanhocsong10.glb" }
+  ],
+  "supportingCharactersSeparated": [
+    "Thổ Công",
+    "Hồn ma tướng giặc họ Thôi",
+    "Đăm Par Kvây",
+    "Thần Sét",
+    "Thần Gió",
+    "Đề lại",
+    "Lính lệ",
+    "Người dẫn chuyện Thư viện"
+  ]
+}

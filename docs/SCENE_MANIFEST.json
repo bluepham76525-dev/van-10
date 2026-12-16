@@ -1,0 +1,26 @@
+{
+  "homeScene": {
+    "id": "home_library_3d",
+    "title": "Thư viện Văn học sống 10 – 5 Cánh cổng tác phẩm",
+    "features": ["Cuốn sách khổng lồ đang mở có trang lật", "Người dẫn chuyện 3D", "5 cánh cổng phát sáng", "Đèn lồng, kệ sách gỗ óc chó, hạt bụi sáng", "Chế độ 2D nhẹ fallback"]
+  },
+  "flagshipWorlds": [
+    { "id": "chu_nguoi_tu_tu", "unitId": 1, "title": "Cảnh cho chữ – Nhà tù tỉnh Sơn", "sgkPages": "tr. 25–26", "hotspots": 5, "cameraPresets": 3 },
+    { "id": "phien_toa_minh_ti", "unitId": 1, "title": "Phiên tòa Minh ti – Ngô Tử Văn", "sgkPages": "tr. 17–19", "hotspots": 4, "cameraPresets": 3 },
+    { "id": "su_thi_dam_san", "unitId": 4, "title": "Sử thi Đăm Săn – Nhà dài Ê-đê & Rừng Sáp Đen", "sgkPages": "tr. 105–110", "hotspots": 5, "cameraPresets": 3, "dualMode": ["Chế độ Sử thi", "Chế độ Nghiên cứu văn hóa Ê-đê"] },
+    { "id": "xuy_van_gia_dai", "unitId": 5, "title": "Chiếu chèo sân đình – Xuý Vân giả dại", "sgkPages": "tr. 127–132", "hotspots": 4, "cameraPresets": 3 }
+  ],
+  "expandedWorlds": [
+    { "id": "than_tru_troi", "unitId": 1, "title": "Thần Trụ Trời dựng cột chống trời" },
+    { "id": "te_de", "unitId": 1, "title": "Mê cung Tê-dê và cuộn chỉ A-ri-át" },
+    { "id": "tho_hai_cu", "unitId": 2, "title": "Vườn thu Nhật Bản – Chùm thơ hai-cư" },
+    { "id": "thu_hung", "unitId": 2, "title": "Rừng phong Quỳ Châu – Thu hứng" },
+    { "id": "mua_xuan_chin", "unitId": 2, "title": "Làng quê Mùa xuân chín – Hàn Mặc Tử" },
+    { "id": "bia_da_hien_tai", "unitId": 3, "title": "Bia tiến sĩ Văn Miếu – Hiền tài là nguyên khí của quốc gia" },
+    { "id": "hec_to_tu_biet", "unitId": 4, "title": "Cổng Xkê thành Tơ-roa – Héc-to từ biệt Ăng-đrô-mác" },
+    { "id": "ra_ma_buoc_toi", "unitId": 4, "title": "Giàn lửa chứng minh phẩm giá – Ra-ma buộc tội" },
+    { "id": "huyen_duong", "unitId": 5, "title": "Công đường Huyện đường – Tuồng đồ" },
+    { "id": "mua_roi_nuoc", "unitId": 5, "title": "Nhà thủy đình – Múa rối nước Việt Nam" }
+  ],
+  "dakLakTurntableArtifacts": ["nha_dai", "chieng_dong", "tho_cam", "quat_cheo", "trong_tuong", "thuy_dinh"]
+}

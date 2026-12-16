@@ -1,0 +1,84 @@
+{
+  "program": "Chương trình GDPT 2018 – Ngữ văn 10 Tập 1",
+  "school": "Trường THPT Nguyễn Văn Linh, Phường Hòa Hiệp, tỉnh Đắk Lắk",
+  "academicYear": "2026-2027",
+  "studentCohorts": [
+    { "className": "10A8", "count": 40, "range": "10A8-001..10A8-040" },
+    { "className": "10A10", "count": 48, "range": "10A10-001..10A10-048" },
+    { "className": "10A12", "count": 44, "range": "10A12-001..10A12-044" },
+    { "className": "10A13", "count": 44, "range": "10A13-001..10A13-044" }
+  ],
+  "totalStudents": 176,
+  "units": [
+    {
+      "unitId": 1,
+      "title": "Sức hấp dẫn của truyện kể",
+      "sgkRange": "tr. 9–42",
+      "works": [
+        { "id": "u1-than-thoai", "title": "Truyện về các vị thần sáng tạo thế giới", "sgkPages": "tr. 11–14" },
+        { "id": "u1-ngo-tu-van", "title": "Tản Viên từ Phán sự lục", "author": "Nguyễn Dữ", "sgkPages": "tr. 15–21" },
+        { "id": "u1-chu-nguoi-tu-tu", "title": "Chữ người tử tù", "author": "Nguyễn Tuân", "sgkPages": "tr. 22–28" },
+        { "id": "u1-te-de", "title": "Thực hành đọc: Tê-dê", "sgkPages": "tr. 40–42", "isPracticeReading": true }
+      ],
+      "vietnamesePractice": "Sử dụng từ Hán Việt (tr. 29–30)",
+      "questionCount": 50,
+      "gamesCount": 5
+    },
+    {
+      "unitId": 2,
+      "title": "Vẻ đẹp của thơ ca",
+      "sgkRange": "tr. 43–71",
+      "works": [
+        { "id": "u2-hai-cu", "title": "Chùm thơ hai-cư Nhật Bản", "sgkPages": "tr. 45–47" },
+        { "id": "u2-thu-hung", "title": "Thu hứng", "author": "Đỗ Phủ", "sgkPages": "tr. 48–50" },
+        { "id": "u2-mua-xuan-chin", "title": "Mùa xuân chín", "author": "Hàn Mặc Tử", "sgkPages": "tr. 51–54" },
+        { "id": "u2-tieng-thu", "title": "Bản hoà âm ngôn từ trong Tiếng thu của Lưu Trọng Lư", "author": "Chu Văn Sơn", "sgkPages": "tr. 55–58" },
+        { "id": "u2-canh-dong", "title": "Thực hành đọc: Cánh đồng", "author": "Ngân Hoa", "sgkPages": "tr. 70–71", "isPracticeReading": true }
+      ],
+      "vietnamesePractice": "Lỗi dùng từ, lỗi về trật tự từ và cách sửa (tr. 59–61)",
+      "questionCount": 50,
+      "gamesCount": 5
+    },
+    {
+      "unitId": 3,
+      "title": "Nghệ thuật thuyết phục trong văn nghị luận",
+      "sgkRange": "tr. 72–96",
+      "works": [
+        { "id": "u3-hien-tai", "title": "Hiền tài là nguyên khí của quốc gia", "author": "Thân Nhân Trung", "sgkPages": "tr. 74–77" },
+        { "id": "u3-yeu-va-dong-cam", "title": "Yêu và đồng cảm", "author": "Phong Tử Khải", "sgkPages": "tr. 78–81" },
+        { "id": "u3-chu-bau-len-nha-tho", "title": "Chữ bầu lên nhà thơ", "author": "Lê Đạt", "sgkPages": "tr. 82–83" },
+        { "id": "u3-the-gioi-mang", "title": "Thực hành đọc: Thế giới mạng và tôi", "author": "Nguyễn Thị Hậu", "sgkPages": "tr. 95–96", "isPracticeReading": true }
+      ],
+      "vietnamesePractice": "Lỗi về mạch lạc và liên kết trong đoạn văn, văn bản (tr. 84–86)",
+      "questionCount": 50,
+      "gamesCount": 5
+    },
+    {
+      "unitId": 4,
+      "title": "Sức sống của sử thi",
+      "sgkRange": "tr. 97–124",
+      "works": [
+        { "id": "u4-hec-to", "title": "Héc-to từ biệt Ăng-đrô-mác", "author": "Hô-me-rơ", "sgkPages": "tr. 99–104" },
+        { "id": "u4-dam-san", "title": "Đăm Săn đi bắt Nữ Thần Mặt Trời", "author": "Sử thi Ê-đê", "sgkPages": "tr. 105–110" },
+        { "id": "u4-ra-ma", "title": "Thực hành đọc: Ra-ma buộc tội", "author": "Van-mi-ki", "sgkPages": "tr. 121–124", "isPracticeReading": true }
+      ],
+      "vietnamesePractice": "Sử dụng trích dẫn, cước chú và cách đánh dấu phần bị tỉnh lược (tr. 111–113)",
+      "questionCount": 50,
+      "gamesCount": 5
+    },
+    {
+      "unitId": 5,
+      "title": "Tích trò sân khấu dân gian",
+      "sgkRange": "tr. 125–155",
+      "works": [
+        { "id": "u5-xuy-van", "title": "Xuý Vân giả dại", "author": "Chèo cổ Kim Nham", "sgkPages": "tr. 127–132" },
+        { "id": "u5-huyen-duong", "title": "Huyện đường", "author": "Tuồng đồ Nghêu, Sò, Ốc, Hến", "sgkPages": "tr. 133–138" },
+        { "id": "u5-mua-roi-nuoc", "title": "Múa rối nước – hiện đại soi bóng tiền nhân", "author": "Phạm Thuỳ Dung", "sgkPages": "tr. 139–143" },
+        { "id": "u5-hon-thieng", "title": "Thực hành đọc: Hồn thiêng đưa đường", "author": "Tuồng cổ Sơn Hậu", "sgkPages": "tr. 153–155", "isPracticeReading": true }
+      ],
+      "vietnamesePractice": "Ôn tập tổng hợp Học kì I",
+      "questionCount": 50,
+      "gamesCount": 5
+    }
+  ]
+}

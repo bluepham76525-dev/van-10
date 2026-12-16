@@ -1,0 +1,176 @@
+import { normalizeVietnameseForTts, synthesizeVietnameseTts } from './gemini.ts';
+
+export interface VieNeuVoicePreset {
+  id: string;
+  label: string;
+  region: 'Bắc' | 'Trung' | 'Nam';
+  gender: 'male' | 'female';
+  description: string;
+}
+
+/**
+ * Curated Vietnamese preset voices from pnnbao97/VieNeu-TTS (v3 Turbo / v4 Cloud API)
+ * Compatible with OpenAI-style POST /v1/audio/speech on https://api.vieneu.io/api/v1
+ * or self-hosted VieNeu-TTS Docker server (VIENEU_TTS_URL).
+ */
+export const VIENEU_VOICE_PRESETS: VieNeuVoicePreset[] = [
+  { id: 'Binh', label: 'Bình (Nam – Miền Bắc)', region: 'Bắc', gender: 'male', description: 'Trầm ấm, chuẩn mực, hợp nhân vật nho sĩ & sử thi' },
+  { id: 'Tuyen', label: 'Tuyên (Nam – Miền Bắc)', region: 'Bắc', gender: 'male', description: 'Dứt khoát, hùng tráng, hợp anh hùng & đối thoại' },
+  { id: 'Vinh', label: 'Vinh (Nam – Miền Nam)', region: 'Nam', gender: 'male', description: 'Ấm áp, gần gũi, dễ nghe khi giảng bài' },
+  { id: 'Doan', label: 'Đoan (Nữ – Miền Nam)', region: 'Nam', gender: 'female', description: 'Dịu dàng, truyền cảm, hợp thơ & lời dẫn thư viện' },
+  { id: 'Ly', label: 'Ly (Nữ – Miền Bắc)', region: 'Bắc', gender: 'female', description: 'Trong trẻo, sắc sảo, hợp nhân vật Chèo & cổ điển' },
+  { id: 'Ngoc', label: 'Ngọc (Nữ – Miền Bắc)', region: 'Bắc', gender: 'female', description: 'Mềm mại, giàu cảm xúc, hợp đọc diễn cảm' },
+  { id: 'Minh', label: 'Minh (Nam – Miền Trung)', region: 'Trung', gender: 'male', description: 'Đậm chất miền Trung, sâu lắng' },
+  { id: 'Thu', label: 'Thu (Nữ – Miền Trung)', region: 'Trung', gender: 'female', description: 'Nhẹ nhàng, trang trọng' },
+];
+
+const ALLOWED_VIENEU_VOICES = new Set(VIENEU_VOICE_PRESETS.map((v) => v.id));
+
+const CHARACTER_TO_VIENEU_VOICE: Record<string, string> = {
+  'than-tru-troi': 'Tuyen',
+  'ngo-tu-van': 'Binh',
+  'diem-vuong': 'Tuyen',
+  'huan-cao': 'Binh',
+  'vien-quan-nguc': 'Vinh',
+  'thay-tho-lai': 'Minh',
+  'hec-to': 'Tuyen',
+  'ang-dro-mac': 'Ngoc',
+  'dam-san': 'Tuyen',
+  'nu-than-mat-troi': 'Doan',
+  'xuy-van': 'Ly',
+  'tri-huyen': 'Vinh',
+  'guide-librarian': 'Doan',
+};
+
+export function isVieNeuConfigured(): boolean {
+  const apiKey = process.env.VIENEU_API_KEY?.trim();
+  const customUrl = process.env.VIENEU_TTS_URL?.trim();
+  const hasKey = Boolean(apiKey && apiKey !== 'MY_VIENEU_API_KEY');
+  const hasSelfHostedUrl = Boolean(customUrl && customUrl !== 'https://api.vieneu.io/api/v1');
+  return hasKey || hasSelfHostedUrl;
+}
+
+export function resolveVieNeuVoice(requestedVoice?: string, characterId?: string): string {
+  if (requestedVoice && ALLOWED_VIENEU_VOICES.has(requestedVoice)) {
+    return requestedVoice;
+  }
+  if (characterId && CHARACTER_TO_VIENEU_VOICE[characterId]) {
+    return CHARACTER_TO_VIENEU_VOICE[characterId];
+  }
+  return 'Doan';
+}
+
+function getSafeVieNeuEndpoint(): string {
+  const rawBase = (process.env.VIENEU_TTS_URL?.trim() || 'https://api.vieneu.io/api/v1').replace(/\/+$/, '');
+  const parsed = new URL(rawBase);
+  if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
+    throw new Error('Giao thức VIENEU_TTS_URL không hợp lệ.');
+  }
+  // OpenAI-compatible speech path: https://api.vieneu.io/api/v1/audio/speech or <base>/audio/speech
+  return `${rawBase}/audio/speech`;
+}
+
+export async function synthesizeWithVieNeu(params: {
+  text: string;
+  voice?: string;
+  characterId?: string;
+  speed?: number;
+}): Promise<{ audioBase64: string; mimeType: string; voiceUsed: string }> {
+  const endpoint = getSafeVieNeuEndpoint();
+  const apiKey = process.env.VIENEU_API_KEY?.trim();
+  const voiceUsed = resolveVieNeuVoice(params.voice, params.characterId);
+  const normalizedText = normalizeVietnameseForTts(params.text);
+  const speed = Math.max(0.75, Math.min(1.35, Number(params.speed) || 1.0));
+  const model = process.env.VIENEU_TTS_MODEL?.trim() || 'vieneu-tts-v3-turbo';
+
+  const headers: Record<string, string> = {
+    'Content-Type': 'application/json',
+  };
+  if (apiKey && apiKey !== 'MY_VIENEU_API_KEY') {
+    headers['Authorization'] = `Bearer ${apiKey}`;
+  }
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 18_000);
+  try {
+    const resp = await fetch(endpoint, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({
+        model,
+        input: normalizedText,
+        voice: voiceUsed,
+        response_format: 'mp3',
+        speed,
+      }),
+      signal: controller.signal,
+    });
+
+    if (!resp.ok) {
+      const errText = await resp.text().catch(() => '');
+      throw new Error(`VieNeu-TTS HTTP ${resp.status}: ${errText.slice(0, 140)}`);
+    }
+
+    const contentType = resp.headers.get('content-type') || 'audio/mpeg';
+    const arr = await resp.arrayBuffer();
+    if (!arr || arr.byteLength < 64) {
+      throw new Error('VieNeu-TTS trả về tệp âm thanh rỗng.');
+    }
+
+    return {
+      audioBase64: Buffer.from(arr).toString('base64'),
+      mimeType: contentType.includes('wav') ? 'audio/wav' : 'audio/mpeg',
+      voiceUsed,
+    };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+export async function synthesizeUnifiedVietnameseSpeech(params: {
+  text: string;
+  engine?: 'auto' | 'vieneu' | 'gemini';
+  vieneuVoice?: string;
+  characterId?: string;
+  voiceStyle?: string;
+  voiceName?: string;
+  speed?: number;
+}): Promise<{
+  audioBase64: string;
+  mimeType: string;
+  engineUsed: 'vieneu' | 'gemini';
+  voiceUsed: string;
+}> {
+  const mode = params.engine || 'auto';
+
+  // 1. Try VieNeu-TTS when requested or configured in auto mode
+  if ((mode === 'vieneu' || mode === 'auto') && isVieNeuConfigured()) {
+    try {
+      const res = await synthesizeWithVieNeu({
+        text: params.text,
+        voice: params.vieneuVoice,
+        characterId: params.characterId,
+        speed: params.speed,
+      });
+      return { ...res, engineUsed: 'vieneu' };
+    } catch (err) {
+      if (mode === 'vieneu') {
+        throw err;
+      }
+      // In 'auto' mode, gracefully cascade to Gemini Vietnamese TTS
+    }
+  }
+
+  // 2. Gemini Vietnamese AI TTS fallback/primary when VieNeu API key is not configured
+  const audioBase64 = await synthesizeVietnameseTts(
+    params.text,
+    params.voiceStyle || 'Clear, expressive Vietnamese literary narrator',
+    params.voiceName || 'Kore'
+  );
+  return {
+    audioBase64,
+    mimeType: 'audio/wav',
+    engineUsed: 'gemini',
+    voiceUsed: params.voiceName || 'Kore',
+  };
+}

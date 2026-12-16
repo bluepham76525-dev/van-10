@@ -1,0 +1,6 @@
+{
+  "name": "VĂN HỌC SỐNG 10 – AI & 3D",
+  "description": "Mô hình Văn học sống – Từ trang sách đến không gian số cho 176 học sinh lớp 10 Trường THPT Nguyễn Văn Linh, phường Hòa Hiệp, tỉnh Đắk Lắk (năm học 2026–2027).",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
